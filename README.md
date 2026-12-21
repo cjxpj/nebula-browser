@@ -2,7 +2,7 @@
 
 基于 Chrome DevTools Protocol（CDP）的二期浏览器自动化库：单浏览器、单页面、请求串行。
 
-- 版本：1.0.0
+- 版本：1.0.1
 - 地址：`github.com/cjxpj/nebula-browser`
 
 ## 引入

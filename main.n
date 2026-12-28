@@ -158,7 +158,7 @@ $报错 "浏览器自动化：未找到 Edge/Chrome，可显式传入可执行�
 .浏览器端口:0
 
 // 启动浏览器并连接 CDP：返回 {status:"ok", port}；可执行路径留空时自动探测 Edge/Chrome。
-[公开函数]启动浏览器 可执行路径 选项={}
+[公开函数]启动浏览器 可执行路径 选项:{}
 已:%浏览器已启动%
 如果:%已%==true
     $报错 "浏览器自动化：浏览器已启动，请先调用 关闭浏览器"$
@@ -300,20 +300,17 @@ $连.发送 %文%$
 
 // 检查 CDP 响应 error 字段，有错则抛错。
 [函数]浏览器查错 回 方法
-有错:$JSON存在 %回% error$
-如果:%有错%==true
+如果:error in %回%
     $报错 "浏览器自动化：%方法% 失败：%回.error.message%"$
 
 // 从 Runtime.evaluate 响应中取返回值文本；脚本异常时抛错。
 [函数]浏览器取结果 回
 $浏览器查错 %回% Runtime.evaluate$
 结:$JSON解析 %回% result$
-异:$JSON存在 %结% exceptionDetails$
-如果:%异%==true
+如果:exceptionDetails in %结%
     详:$JSON解析 %结% exceptionDetails$
     异文:%详.text%
-    描:$JSON存在 %详% exception$
-    如果:%描%==true
+    如果:exception in %详%
         描文:%详.exception.description%
         如果:%描文%!=
             异文:%描文%
@@ -322,8 +319,7 @@ $浏览器查错 %回% Runtime.evaluate$
     $报错 "浏览器自动化：脚本执行异常：%异文%"$
 如果尾
 值对:$JSON解析 %结% result$
-有值:$JSON存在 %值对% value$
-如果:%有值%==true
+如果:value in %值对%
     $JSON解析 %值对% value$
 
 // 在指定会话执行 JS 表达式，返回 JSON 值文本（returnByValue）。
@@ -335,7 +331,7 @@ $浏览器查错 %回% Runtime.evaluate$
 $浏览器取结果 %回%$
 
 // 打开页面：创建新标签、附加扁平会话并导航；返回会话 ID。
-[公开函数]打开页面 地址 选项={}
+[公开函数]打开页面 地址 选项:{}
 已:%浏览器已启动%
 如果:%已%!=true
     $报错 "浏览器自动化：浏览器未启动"$
